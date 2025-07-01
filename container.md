@@ -1,0 +1,1 @@
+in DevOps, Docker is a platform that utilizes containerization to package and deploy applications.it allows developers to bundle their application code, runtime system tools, labraries,2 and dependencies into a single unit called a container.
