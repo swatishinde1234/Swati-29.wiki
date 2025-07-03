@@ -103,3 +103,40 @@ func main() {
 	if err := http.ListenAndServe(":8080", nil); err != nil {
 		log.Fatal(err)
 	}}
+
+
+
+
+
+type in docker 
+1)docker pull nginx 
+2)docker run -idt nginx
+ 3)docker ps
+4)docker build. -t Docker_Username/filename
+5)Rename the current Docker file as Dockerfile-old
+6)Create a New docker file as Dockerfile
+Paste the Following code in the Dockefile which you've Created
+
+FROM golang:1.16-buster AS builder
+
+WORKDIR /app
+
+COPY go.* ./
+
+RUN go mod download
+
+COPY *.go ./
+
+RUN go build -o /hello_go_http
+# Create a new release build stage
+FROM gcr.io/distroless/base-debian10
+
+# Set the working directory to the root directory path
+WORKDIR /
+
+# Copy over the binary built from the previous stage
+COPY --from=builder /hello_go_http /hello_go_http
+
+EXPOSE 8080
+
+ENTRYPOINT ["/hello_go_http"]
