@@ -87,13 +87,13 @@ func main() {
 		case "/hello":
 			fmt.Fprintf(w, "Hello, World!")
 		case "/name":
-			fmt.Fprintf(w, "TENET")
+			fmt.Fprintf(w, "Swaa")
 		case "/RegNumber":
-			fmt.Fprintf(w, "Cat")
+			fmt.Fprintf(w, "29")
 		case "/Department":
-			fmt.Fprintf(w, "Chess")
+			fmt.Fprintf(w, "BCA")
 		case "/Color":
-			fmt.Fprintf(w, "Black")
+			fmt.Fprintf(w, "Pink")
 		default:
 			http.NotFound(w, r)
 		}
