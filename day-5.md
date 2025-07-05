@@ -21,7 +21,7 @@ Password: E6YFmK58NUiV
 
 
 
-
+creating swarm:
 docker network create --driver overlay vote 
 
 docker network ls
